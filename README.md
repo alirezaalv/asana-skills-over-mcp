@@ -92,7 +92,7 @@ Each playbook is complete on its own, so one job loads one skill. Numbers per sk
 |---|---|
 | Format, size limits, tool names, 44 of 44 tools covered (`npm test`) | Passes |
 | Claude Code plugin validator | Passes |
-| Install from the marketplace file, skills visible in Claude Code | Checked from a local copy |
+| Install from GitHub with the two commands above, skills visible in Claude Code | Checked |
 | Skills against live Asana (20 requests) | Checked, see above |
 | Example server: lists every skill, file sizes and hashes match | Passes |
 | Example server connects in Claude Code | Checked |
