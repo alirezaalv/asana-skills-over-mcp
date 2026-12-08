@@ -1,0 +1,6 @@
+{
+  "source": "tools/list on https://mcp.asana.com/v2/mcp, read 2026-12-07. Preview tools may carry a version suffix (for example create_task_preview_v4).",
+  "read": ["search_objects", "get_task", "get_task_stories", "get_tasks", "get_my_tasks", "get_notifications", "search_tasks", "get_project", "get_projects", "get_portfolio", "get_portfolios", "get_items_for_portfolio", "get_status_overview", "get_attachments", "get_user", "get_me", "get_users", "get_teams", "get_agent", "get_workspace_agents", "get_table", "get_tables", "get_record", "get_records", "search_records"],
+  "write": ["create_tasks", "create_project", "create_task_from_template", "create_project_from_template", "update_project", "update_tasks", "update_notifications", "delete_task", "add_comment", "create_project_status_update", "create_table", "update_table", "create_records", "update_records", "delete_record", "add_record_comment"],
+  "interactive": ["create_task_preview", "create_project_preview", "search_tasks_preview"]
+}

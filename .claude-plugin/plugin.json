@@ -1,0 +1,10 @@
+{
+  "name": "asana-skills",
+  "displayName": "Asana skills (unofficial)",
+  "version": "0.1.0",
+  "description": "Playbooks for common Asana jobs over the Asana MCP server: capture tasks, update safely, triage blockers, status reports, plan projects, catch up, dev workflow, tables. Unofficial; not made by Asana.",
+  "author": { "name": "alirezaalv" },
+  "repository": "https://github.com/alirezaalv/asana-skills-over-mcp",
+  "license": "MIT",
+  "keywords": ["asana", "mcp", "skills", "project-management"]
+}

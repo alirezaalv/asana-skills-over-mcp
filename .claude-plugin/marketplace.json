@@ -1,0 +1,12 @@
+{
+  "name": "asana-skills-over-mcp",
+  "description": "Unofficial playbooks for the Asana MCP server.",
+  "owner": { "name": "alirezaalv" },
+  "plugins": [
+    {
+      "name": "asana-skills",
+      "source": "./",
+      "description": "Playbooks for common Asana jobs over the Asana MCP server. Unofficial; not made by Asana."
+    }
+  ]
+}

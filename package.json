@@ -1,0 +1,14 @@
+{
+  "name": "asana-skills-over-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial playbooks (agent skills) for the Asana MCP server, with a Skills over MCP example server.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "sync": "node scripts/sync-rules.js",
+    "check": "node scripts/sync-rules.js --check && node scripts/check.js",
+    "test": "npm run check && node server/test.js",
+    "serve": "node server/index.js"
+  }
+}
