@@ -33,7 +33,7 @@ license: MIT
 ## Traps
 
 - **Duplicates:** before creating, list existing records by name. Or set `unique_fingerprint` on each new record so a repeat fails instead of duplicating.
-- **`delete_record` is permanent.** Ask first, and name the exact record.
+- **`delete_record` is permanent.** Always ask first, even when the user said "delete". Name the exact record you will remove and wait for a yes.
 - **A table is created even if some fields fail.** Read `failed` in the reply; do not create the table twice.
 - **A field must be on the table before you can set it.** Add it with `update_table` (`add_custom_fields`).
 - **`update_table` changes only the fields you name.** It never replaces the whole schema.

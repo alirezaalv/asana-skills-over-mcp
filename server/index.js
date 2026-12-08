@@ -29,29 +29,35 @@ function catalogue() {
 const capabilities = { resources: {}, extensions: { [EXT]: {} } };
 const serverInfo = { name: "asana-skills", version: "0.1.0" };
 
+const VERSION = "2026-07-28"; // MCP revision that carries server/discover and the stateless model
+const INSTRUCTIONS = "Playbooks for the Asana MCP server. Connect the Asana server separately; this server has no tools.";
+
+// 2026-07-28 results all carry resultType, a cache hint and the server's identity.
+const modern = (result) => ({ resultType: "complete", ...result, ttlMs: 60000, cacheScope: "public",
+  _meta: { "io.modelcontextprotocol/serverInfo": serverInfo } });
+
 function handle(method, params = {}) {
   const { skills, files } = catalogue();
   switch (method) {
-    case "initialize":
-      return { protocolVersion: params.protocolVersion || "2026-07-28", capabilities, serverInfo,
-        instructions: "Playbooks for the Asana MCP server. Connect the Asana server separately; this server has no tools." };
     case "server/discover":
-      return { capabilities, serverInfo };
+      return modern({ supportedVersions: [VERSION], capabilities, instructions: INSTRUCTIONS });
+    case "initialize": // older clients only; skills need the 2026-07-28 route above
+      return { protocolVersion: params.protocolVersion || VERSION, capabilities, serverInfo, instructions: INSTRUCTIONS };
     case "ping":
       return {};
     case "skills/list":
-      return { resultType: "complete", skills, ttlMs: 60000, cacheScope: "server" };
+      return modern({ skills });
     case "skills/get": {
       const skill = skills.find((s) => s.uri === params.uri);
       if (!skill) throw { code: -32602, message: `Unknown skill: ${params.uri}` };
-      return { skill };
+      return modern({ skill });
     }
     case "resources/list":
-      return { resources: [...files.keys()].map((uri) => ({ uri, name: uri.replace("skill://", ""), mimeType: MIME[path.extname(uri)] || "text/plain" })) };
+      return modern({ resources: [...files.keys()].map((uri) => ({ uri, name: uri.replace("skill://", ""), mimeType: MIME[path.extname(uri)] || "text/plain" })) });
     case "resources/read": {
       const abs = files.get(params.uri);
       if (!abs) throw { code: -32602, message: `Unknown resource: ${params.uri}` };
-      return { contents: [{ uri: params.uri, mimeType: MIME[path.extname(abs)] || "text/plain", text: fs.readFileSync(abs, "utf8") }] };
+      return modern({ contents: [{ uri: params.uri, mimeType: MIME[path.extname(abs)] || "text/plain", text: fs.readFileSync(abs, "utf8") }] });
     }
     default:
       throw { code: -32601, message: `Method not found: ${method}` };

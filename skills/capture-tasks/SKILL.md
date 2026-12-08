@@ -25,7 +25,7 @@ license: MIT
 
 1. Find the project with `search_objects` (`resource_type: project`).
 2. Get its sections: `get_project` with `include_sections: true`.
-3. Check for duplicates: `get_tasks` on the project with `opt_fields: name,completed`. Skip a task that already exists and say so.
+3. Check for duplicates: `get_tasks` on the project with `opt_fields: name,completed`. Skip a task that already exists, or has nearly the same name ("Setup" and "Set up"), and say so.
 4. Owners: pass `"me"`, an email, or a user ID from `search_objects`. If a name matches two people, ask.
 5. Create everything in **one** `create_tasks` call (up to 50). Set `default_project`, and per task `section_id`, `assignee`, `notes`, and a date.
 6. Read the `failed` list in the reply. Do not retry tasks that succeeded.

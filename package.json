@@ -2,7 +2,7 @@
   "name": "asana-skills-over-mcp",
   "version": "0.1.0",
   "private": true,
-  "description": "Unofficial playbooks (agent skills) for the Asana MCP server, with a Skills over MCP example server.",
+  "description": "Unofficial MVP: playbooks (skills) for the Asana MCP server, served through Skills over MCP, with a 30-scenario comparison.",
   "license": "MIT",
   "engines": { "node": ">=18" },
   "scripts": {

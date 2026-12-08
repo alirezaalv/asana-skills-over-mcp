@@ -47,6 +47,7 @@ license: MIT
 
 - **Due time is lost.** `update_tasks` cannot set a time, and changing `due_on` erases an existing `due_at`. If step 2 shows a `due_at`, stop and tell the user before changing the date. Options: keep the date as is, accept losing the time, or recreate the task with `due_at` using `create_tasks` (ask first).
 - **No tags, no ordering inside a section.** Say so.
+- **A section, person or task that does not exist:** say so. Never pick the closest one instead.
 - **A custom field must already be on the project.** Find its ID with `get_task` (`opt_fields: custom_fields.name,custom_fields.enum_options.name`). If it is not there, say it cannot be set.
 - **A failed task may be half changed.** Read it back before retrying.
 - **`delete_task` also deletes subtasks** and is hard to undo. Ask first.
